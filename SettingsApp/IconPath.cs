@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------
 // <copyright file="IconPath.cs">
-//   Copyright (c) 2026
+//   Copyright (c) 2026 Michael Ryan
 //   Licensed under the MIT License. See LICENSE file in the project root.
 // </copyright>
 // -------------------------------------------------------------------------------------
@@ -41,15 +41,14 @@ internal static class IconPath
       // has coordinates that overshoot the nominal bounds slightly, which then render
       // uncontained -- visible as stray shapes floating outside the icon's own area.
       var markup = $"""
-                    <Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" Width="{
-                       viewBoxWidth}" Height="{viewBoxHeight}">
+                    <Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" Width="{viewBoxWidth
+                    }" Height="{viewBoxHeight}">
                        <Grid.Clip>
                           <RectangleGeometry Rect="0,0,{viewBoxWidth},{viewBoxHeight}" />
                        </Grid.Clip>
                        <Path Fill="{primaryFill}" Data="{string.Concat(data.Primary)}" />
                        {(data.Secondary != null
-                          ? $"""<Path Fill="{secondaryFill ?? primaryFill}" Data="{
-                             string.Concat(data.Secondary)}" />"""
+                          ? $"""<Path Fill="{secondaryFill ?? primaryFill}" Data="{string.Concat(data.Secondary)}" />"""
                           : string.Empty)}
                     </Grid>
                     """;

@@ -1,6 +1,6 @@
 ﻿// -------------------------------------------------------------------------------------
 // <copyright file="ExtensionMethods.cs">
-//   Copyright (c) 2026
+//   Copyright (c) 2026 Michael Ryan
 //   Licensed under the MIT License. See LICENSE file in the project root.
 // </copyright>
 // -------------------------------------------------------------------------------------
@@ -100,10 +100,7 @@ namespace StrangeLens
          var g = (int)Math.Round((g1 + m) * 255);
          var b = (int)Math.Round((b1 + m) * 255);
 
-         return System.Drawing.Color.FromArgb(
-            Math.Clamp(r, 0, 255),
-            Math.Clamp(g, 0, 255),
-            Math.Clamp(b, 0, 255));
+         return System.Drawing.Color.FromArgb(Math.Clamp(r, 0, 255), Math.Clamp(g, 0, 255), Math.Clamp(b, 0, 255));
       }
 
       public static DashStyle DashStyle(this GridStyleOption gridStyle)

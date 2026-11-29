@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------
 // <copyright file="AppLog.cs">
-//   Copyright (c) 2026
+//   Copyright (c) 2026 Michael Ryan
 //   Licensed under the MIT License. See LICENSE file in the project root.
 // </copyright>
 // -------------------------------------------------------------------------------------
@@ -26,9 +26,7 @@ namespace StrangeLens
          try
          {
             Directory.CreateDirectory(Path.GetDirectoryName(logPath)!);
-            File.AppendAllText(
-               logPath,
-               $"{DateTime.Now:yyyy-MM-dd HH:mm:ss}  ERROR  {message}{Environment.NewLine}");
+            File.AppendAllText(logPath, $"{DateTime.Now:yyyy-MM-dd HH:mm:ss}  ERROR  {message}{Environment.NewLine}");
          }
          catch (Exception)
          {

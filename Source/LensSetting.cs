@@ -1,6 +1,6 @@
 ﻿// -------------------------------------------------------------------------------------
 // <copyright file="LensSetting.cs">
-//   Copyright (c) 2026
+//   Copyright (c) 2026 Michael Ryan
 //   Licensed under the MIT License. See LICENSE file in the project root.
 // </copyright>
 // -------------------------------------------------------------------------------------
@@ -146,7 +146,7 @@ namespace StrangeLens
             this.SetPersisted(
                ref this.height,
                (short)((value.Clamp(Defaults.MinHeight, Defaults.MaxHeight) / Defaults.SizeIncrement)
-                       * Defaults.SizeIncrement));
+                  * Defaults.SizeIncrement));
       }
 
       public bool InfoShow12Bit
@@ -242,7 +242,7 @@ namespace StrangeLens
             this.SetPersisted(
                ref this.width,
                (short)((value.Clamp(Defaults.MinWidth, Defaults.MaxWidth) / Defaults.SizeIncrement)
-                       * Defaults.SizeIncrement));
+                  * Defaults.SizeIncrement));
       }
 
       private static string SettingsFilePath
@@ -256,7 +256,7 @@ namespace StrangeLens
             }
 
             var product = Assembly.GetExecutingAssembly().GetCustomAttribute<AssemblyProductAttribute>()?.Product
-                          ?? "StrangeLens";
+               ?? "StrangeLens";
             return Path.Combine(
                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
                company,

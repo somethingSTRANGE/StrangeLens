@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------
 // <copyright file="InfoForm.cs">
-//   Copyright (c) 2026
+//   Copyright (c) 2026 Michael Ryan
 //   Licensed under the MIT License. See LICENSE file in the project root.
 // </copyright>
 // -------------------------------------------------------------------------------------
@@ -172,8 +172,14 @@ namespace StrangeLens
                return false;
             }
 
-            return lens.InfoShowHex || lens.InfoShowRgb || lens.InfoShowHsl || lens.InfoShow12Bit || lens.InfoShowWeb
-                   || lens.InfoShowMouse || lens.InfoShowSize || lens.InfoShowZoom;
+            return lens.InfoShowHex
+               || lens.InfoShowRgb
+               || lens.InfoShowHsl
+               || lens.InfoShow12Bit
+               || lens.InfoShowWeb
+               || lens.InfoShowMouse
+               || lens.InfoShowSize
+               || lens.InfoShowZoom;
          }
       }
 
@@ -695,8 +701,9 @@ namespace StrangeLens
 
       private void EnsureShadow()
       {
-         if ((this.shadowAlpha != null) && (this.cachedShadowContentW == this.ContentW)
-                                        && (this.cachedShadowContentH == this.contentH))
+         if ((this.shadowAlpha != null)
+            && (this.cachedShadowContentW == this.ContentW)
+            && (this.cachedShadowContentH == this.contentH))
          {
             return;
          }

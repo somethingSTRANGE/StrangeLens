@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------
 // <copyright file="TrayForm.cs">
-//   Copyright (c) 2026
+//   Copyright (c) 2026 Michael Ryan
 //   Licensed under the MIT License. See LICENSE file in the project root.
 // </copyright>
 // -------------------------------------------------------------------------------------
@@ -176,8 +176,7 @@ namespace StrangeLens
          {
             if (!RegisterHotKey(this.Handle, id, ModCtrlAltShift, (uint)key))
             {
-               AppLog.Error(
-                  $"RegisterHotKey Ctrl+Alt+Shift+{key} failed: error {Marshal.GetLastWin32Error()}");
+               AppLog.Error($"RegisterHotKey Ctrl+Alt+Shift+{key} failed: error {Marshal.GetLastWin32Error()}");
             }
          }
 
@@ -232,8 +231,7 @@ namespace StrangeLens
       ///    are actually deployed together. Returns null if neither is found.</summary>
       private static string? ResolveSettingsExePath()
       {
-         var sideBySideExe =
-            Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "StrangeLens.Settings.exe"));
+         var sideBySideExe = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "StrangeLens.Settings.exe"));
          if (File.Exists(sideBySideExe))
          {
             return sideBySideExe;

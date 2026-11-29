@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------
 // <copyright file="NativeMethods.cs">
-//   Copyright (c) 2026
+//   Copyright (c) 2026 Michael Ryan
 //   Licensed under the MIT License. See LICENSE file in the project root.
 // </copyright>
 // -------------------------------------------------------------------------------------
@@ -246,11 +246,7 @@ namespace StrangeLens
          uint uFlags);
 
       [DllImport("user32.dll")]
-      internal static extern IntPtr SetWindowsHookEx(
-         int idHook,
-         LowLevelMouseProc lpfn,
-         IntPtr hMod,
-         uint dwThreadId);
+      internal static extern IntPtr SetWindowsHookEx(int idHook, LowLevelMouseProc lpfn, IntPtr hMod, uint dwThreadId);
 
       [DllImport("user32.dll")]
       internal static extern bool UnhookWindowsHookEx(IntPtr hhk);

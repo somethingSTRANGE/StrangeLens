@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------
 // <copyright file="Program.cs">
-//   Copyright (c) 2026
+//   Copyright (c) 2026 Michael Ryan
 //   Licensed under the MIT License. See LICENSE file in the project root.
 // </copyright>
 // -------------------------------------------------------------------------------------

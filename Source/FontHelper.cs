@@ -1,6 +1,6 @@
 ﻿// -------------------------------------------------------------------------------------
 // <copyright file="FontHelper.cs">
-//   Copyright (c) 2026
+//   Copyright (c) 2026 Michael Ryan
 //   Licensed under the MIT License. See LICENSE file in the project root.
 // </copyright>
 // -------------------------------------------------------------------------------------
@@ -23,8 +23,7 @@ namespace StrangeLens
       [SuppressMessage(
          "ReSharper",
          "PrivateFieldCanBeConvertedToLocalVariable",
-         Justification =
-            "PrivateFontCollection must outlive every Font created from it (AddMemoryFont docs).")]
+         Justification = "PrivateFontCollection must outlive every Font created from it (AddMemoryFont docs).")]
       private static readonly PrivateFontCollection fontCollection;
 
       private static readonly IReadOnlyDictionary<string, FontFamily> fontFamilies;
@@ -61,8 +60,7 @@ namespace StrangeLens
 
       internal static FontInfo CreateValueFontInfo()
       {
-         return new FontInfo(
-            new Font(GetFamily("JetBrains Mono"), 13f, FontStyle.Regular, GraphicsUnit.Pixel));
+         return new FontInfo(new Font(GetFamily("JetBrains Mono"), 13f, FontStyle.Regular, GraphicsUnit.Pixel));
       }
 
       /// <summary>PrivateFontCollection requires this memory to stay valid for as long as any Font
@@ -72,8 +70,7 @@ namespace StrangeLens
       {
          var resourceName = $"StrangeLens.Resources.Fonts.{fileName}";
          using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(resourceName)
-                            ?? throw new FileNotFoundException(
-                               $"Embedded font resource not found: {resourceName}");
+            ?? throw new FileNotFoundException($"Embedded font resource not found: {resourceName}");
 
          var bytes = new byte[stream.Length];
          stream.ReadExactly(bytes);

@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------
 // <copyright file="VectorImageFactory.cs">
-//   Copyright (c) 2026
+//   Copyright (c) 2026 Michael Ryan
 //   Licensed under the MIT License. See LICENSE file in the project root.
 // </copyright>
 // -------------------------------------------------------------------------------------
@@ -205,13 +205,7 @@ namespace StrangeLens
             Debug.WriteLine($"[VectorImageFactory] rotated arc (phi={phiDeg}) not fully supported");
          }
 
-         path.AddArc(
-            (float)(cx - rx),
-            (float)(cy - ry),
-            rx * 2,
-            ry * 2,
-            (float)startAngle,
-            (float)sweepAngle);
+         path.AddArc((float)(cx - rx), (float)(cy - ry), rx * 2, ry * 2, (float)startAngle, (float)sweepAngle);
       }
 
       [SuppressMessage("ReSharper", "CognitiveComplexity")]

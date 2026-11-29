@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------
 // <copyright file="ChildProcessTracker.cs">
-//   Copyright (c) 2026
+//   Copyright (c) 2026 Michael Ryan
 //   Licensed under the MIT License. See LICENSE file in the project root.
 // </copyright>
 // -------------------------------------------------------------------------------------
@@ -90,10 +90,10 @@ namespace StrangeLens
             {
                Marshal.StructureToPtr(extendedInfo, extendedInfoPtr, false);
                if (!SetInformationJobObject(
-                      job,
-                      JobObjectInfoClassExtendedLimitInformation,
-                      extendedInfoPtr,
-                      (uint)length))
+                  job,
+                  JobObjectInfoClassExtendedLimitInformation,
+                  extendedInfoPtr,
+                  (uint)length))
                {
                   AppLog.Error(
                      $"ChildProcessTracker: SetInformationJobObject failed ({

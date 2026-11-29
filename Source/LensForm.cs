@@ -1,6 +1,6 @@
 ﻿// -------------------------------------------------------------------------------------
 // <copyright file="LensForm.cs">
-//   Copyright (c) 2026
+//   Copyright (c) 2026 Michael Ryan
 //   Licensed under the MIT License. See LICENSE file in the project root.
 // </copyright>
 // -------------------------------------------------------------------------------------
@@ -452,11 +452,10 @@ namespace StrangeLens
 
       private static bool IsOnCrosshairBoundary(int x, int y, int cx, int cy, int mag, int lineWidth)
       {
-         return ((y >= cy) && (y < cy + lineWidth)) || ((x >= cx) && (x < cx + lineWidth))
-                                                    || ((y >= cy + mag) && (y < cy + mag + lineWidth) && (x >= cx)
-                                                        && (x <= (cx + mag + lineWidth) - 1))
-                                                    || ((x >= cx + mag) && (x < cx + mag + lineWidth) && (y >= cy)
-                                                        && (y <= (cy + mag + lineWidth) - 1));
+         return ((y >= cy) && (y < cy + lineWidth))
+            || ((x >= cx) && (x < cx + lineWidth))
+            || ((y >= cy + mag) && (y < cy + mag + lineWidth) && (x >= cx) && (x <= (cx + mag + lineWidth) - 1))
+            || ((x >= cx + mag) && (x < cx + mag + lineWidth) && (y >= cy) && (y <= (cy + mag + lineWidth) - 1));
       }
 
       private static uint ToColorRef(Color c)
@@ -903,9 +902,13 @@ namespace StrangeLens
          var gridStyle = lens.DistractionFreeActive && !lens.DistractionFree.ShowGrid
             ? GridStyleOption.None
             : lens.GridStyle;
-         if ((this.gridBmp != null) && (this.cachedGridW == w) && (this.cachedGridH == h)
-             && (this.cachedGridMag == lens.Magnification) && (this.cachedGridSize == lens.GridSize)
-             && (this.cachedGridStyle == gridStyle) && (this.cachedGridLineWidth == this.lineWidth))
+         if ((this.gridBmp != null)
+            && (this.cachedGridW == w)
+            && (this.cachedGridH == h)
+            && (this.cachedGridMag == lens.Magnification)
+            && (this.cachedGridSize == lens.GridSize)
+            && (this.cachedGridStyle == gridStyle)
+            && (this.cachedGridLineWidth == this.lineWidth))
          {
             return;
          }
@@ -976,8 +979,9 @@ namespace StrangeLens
       /// <summary>Rebuilds the Gaussian shadow alpha map when content size changes.</summary>
       private void EnsureShadow(int contentW, int contentH)
       {
-         if ((this.shadowAlpha != null) && (this.cachedShadowContentW == contentW)
-                                        && (this.cachedShadowContentH == contentH))
+         if ((this.shadowAlpha != null)
+            && (this.cachedShadowContentW == contentW)
+            && (this.cachedShadowContentH == contentH))
          {
             return;
          }
