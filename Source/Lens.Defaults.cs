@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------
 // <copyright file="Lens.Defaults.cs">
-//   Copyright (c) 2026
+//   Copyright (c) 2026 Michael Ryan
 //   Licensed under the MIT License. See LICENSE file in the project root.
 // </copyright>
 // -------------------------------------------------------------------------------------
@@ -15,11 +15,11 @@ namespace StrangeLens
       {
          public const byte MaxGridSize = 16;
 
-         public const short MaxHeight = 400;
+         public const short MaxHeight = 800;
 
          public const byte MaxMagnification = 16;
 
-         public const short MaxWidth = 400;
+         public const short MaxWidth = 800;
 
          public const byte MinGridSize = 1;
 
