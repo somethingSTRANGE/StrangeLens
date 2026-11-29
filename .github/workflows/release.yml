@@ -14,6 +14,9 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Full history and tags, so the release notes can link to a compare from the previous tag.
+          fetch-depth: 0
 
       - name: Extract version from tag
         id: version
@@ -21,6 +24,15 @@ jobs:
         run: |
           $version = "${{ github.ref_name }}".TrimStart('v')
           "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+
+      # Runs before the build so a release without hand-written notes fails in seconds.
+      - name: Read release notes from CHANGELOG.md
+        shell: pwsh
+        run: |
+          ./.github/scripts/Get-ReleaseNotes.ps1 `
+            -Version ${{ steps.version.outputs.version }} `
+            -OutputPath release-notes.md `
+            -RepositoryUrl "${{ github.server_url }}/${{ github.repository }}"
 
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
@@ -80,4 +92,4 @@ jobs:
         with:
           name: "Strange Lens ${{ steps.version.outputs.version }}"
           files: StrangeLens-${{ steps.version.outputs.version }}.zip
-          generate_release_notes: true
+          body_path: release-notes.md
