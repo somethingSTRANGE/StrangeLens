@@ -41,17 +41,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <EmbeddedResource Update="Properties\Resources.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
-    </EmbeddedResource>
-    <Compile Update="Properties\Resources.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DependentUpon>Resources.resx</DependentUpon>
-    </Compile>
-  </ItemGroup>
-
-  <ItemGroup>
     <EmbeddedResource Include="Resources\Fonts\Inter-Regular.ttf" />
     <EmbeddedResource Include="Resources\Fonts\Inter-Bold.ttf" />
     <EmbeddedResource Include="Resources\Fonts\JetBrainsMono-Regular.ttf" />
