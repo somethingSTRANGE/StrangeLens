@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------
 // <copyright file="MainWindow.xaml.cs">
-//   Copyright (c) 2026
+//   Copyright (c) 2026 Michael Ryan
 //   Licensed under the MIT License. See LICENSE file in the project root.
 // </copyright>
 // -------------------------------------------------------------------------------------
@@ -26,7 +26,7 @@ public sealed partial class MainWindow
    {
       this.InitializeComponent();
 
-      this.AppWindow.SetIcon("Icons/AppIcon.ico");
+      this.AppWindow.SetIcon(App.AppIconPath);
       this.AppWindow.TitleBar.PreferredTheme = TitleBarTheme.UseDefaultAppMode;
 
       // Layout is finalized on fixed-width controls/cards, not content that benefits from
@@ -84,8 +84,7 @@ public sealed partial class MainWindow
    {
       if (this.GridOpacityComboBoxRow.ComboBox.SelectedIndex >= 0)
       {
-         this.Settings.GridOpacity =
-            Lens.GridOpacityOptions[this.GridOpacityComboBoxRow.ComboBox.SelectedIndex];
+         this.Settings.GridOpacity = Lens.GridOpacityOptions[this.GridOpacityComboBoxRow.ComboBox.SelectedIndex];
       }
    }
 
@@ -93,8 +92,7 @@ public sealed partial class MainWindow
    {
       if (this.GridSizeComboBoxRow.ComboBox.SelectedIndex >= 0)
       {
-         this.Settings.GridSize =
-            (byte)(this.GridSizeComboBoxRow.ComboBox.SelectedIndex + Lens.Defaults.MinGridSize);
+         this.Settings.GridSize = (byte)(this.GridSizeComboBoxRow.ComboBox.SelectedIndex + Lens.Defaults.MinGridSize);
       }
    }
 
@@ -112,8 +110,7 @@ public sealed partial class MainWindow
       if (this.HeightComboBoxRow.ComboBox.SelectedIndex >= 0)
       {
          this.Settings.Height = (short)(Lens.Defaults.MinHeight
-                                        + (this.HeightComboBoxRow.ComboBox.SelectedIndex
-                                           * Lens.Defaults.SizeIncrement));
+            + (this.HeightComboBoxRow.ComboBox.SelectedIndex * Lens.Defaults.SizeIncrement));
       }
    }
 
@@ -122,7 +119,7 @@ public sealed partial class MainWindow
       if (this.MagnificationComboBoxRow.ComboBox.SelectedIndex >= 0)
       {
          this.Settings.Magnification = (byte)(this.MagnificationComboBoxRow.ComboBox.SelectedIndex
-                                              + Lens.Defaults.MinMagnification);
+            + Lens.Defaults.MinMagnification);
       }
    }
 
@@ -152,19 +149,18 @@ public sealed partial class MainWindow
       {
          case nameof(this.Settings.Width):
             this.WidthComboBoxRow.ComboBox.SelectedIndex = (this.Settings.Width - Lens.Defaults.MinWidth)
-                                                           / Lens.Defaults.SizeIncrement;
+               / Lens.Defaults.SizeIncrement;
             break;
          case nameof(this.Settings.Height):
             this.HeightComboBoxRow.ComboBox.SelectedIndex = (this.Settings.Height - Lens.Defaults.MinHeight)
-                                                            / Lens.Defaults.SizeIncrement;
+               / Lens.Defaults.SizeIncrement;
             break;
          case nameof(this.Settings.GridStyle):
             this.GridStyleComboBoxRow.ComboBox.SelectedIndex = (int)this.Settings.GridStyle;
             this.UpdateGridDependentControls();
             break;
          case nameof(this.Settings.GridSize):
-            this.GridSizeComboBoxRow.ComboBox.SelectedIndex =
-               this.Settings.GridSize - Lens.Defaults.MinGridSize;
+            this.GridSizeComboBoxRow.ComboBox.SelectedIndex = this.Settings.GridSize - Lens.Defaults.MinGridSize;
             break;
          case nameof(this.Settings.GridOpacity):
             var opacityIdx = Array.IndexOf(Lens.GridOpacityOptions, this.Settings.GridOpacity);
@@ -197,8 +193,7 @@ public sealed partial class MainWindow
       if (this.WidthComboBoxRow.ComboBox.SelectedIndex >= 0)
       {
          this.Settings.Width = (short)(Lens.Defaults.MinWidth
-                                       + (this.WidthComboBoxRow.ComboBox.SelectedIndex
-                                          * Lens.Defaults.SizeIncrement));
+            + (this.WidthComboBoxRow.ComboBox.SelectedIndex * Lens.Defaults.SizeIncrement));
       }
    }
 

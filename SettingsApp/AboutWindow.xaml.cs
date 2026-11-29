@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------
 // <copyright file="AboutWindow.xaml.cs">
-//   Copyright (c) 2026
+//   Copyright (c) 2026 Michael Ryan
 //   Licensed under the MIT License. See LICENSE file in the project root.
 // </copyright>
 // -------------------------------------------------------------------------------------
@@ -45,7 +45,7 @@ public sealed partial class AboutWindow
    {
       this.InitializeComponent();
 
-      this.AppWindow.SetIcon("Icons/AppIcon.ico");
+      this.AppWindow.SetIcon(App.AppIconPath);
       this.AppWindow.TitleBar.PreferredTheme = TitleBarTheme.UseDefaultAppMode;
 
       var presenter = OverlappedPresenter.Create();
@@ -197,11 +197,7 @@ public sealed partial class AboutWindow
       this.ResourceSourceIconHost.Children.Add(
          IconPath.Create(VectorImageFactory.AboutResourceSourceData, 20, ColorTextPrimary));
       this.ResourceIssuesIconHost.Children.Add(
-         IconPath.Create(
-            VectorImageFactory.AboutResourceIssuesData,
-            20,
-            ColorTextPrimary,
-            ColorTextDisabled));
+         IconPath.Create(VectorImageFactory.AboutResourceIssuesData, 20, ColorTextPrimary, ColorTextDisabled));
       this.DonateGitHubIconHost.Children.Add(
          IconPath.Create(VectorImageFactory.AboutDonateGitHubData, 20, ColorTextPrimary));
       this.DonateBmcIconHost.Children.Add(

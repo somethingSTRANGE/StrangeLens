@@ -1,17 +1,28 @@
 // -------------------------------------------------------------------------------------
 // <copyright file="App.xaml.cs">
-//   Copyright (c) 2026
+//   Copyright (c) 2026 Michael Ryan
 //   Licensed under the MIT License. See LICENSE file in the project root.
 // </copyright>
 // -------------------------------------------------------------------------------------
 
 namespace StrangeLens.SettingsApp;
 
+using System;
+using System.IO;
+
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Media;
 
 public partial class App
 {
+   /// <summary>Absolute path to the loose title-bar icon file. AppWindow.SetIcon resolves a
+   ///    relative path against the process's current directory, not the exe's folder, and
+   ///    StrangeLens.exe launches this process without setting one, so the child inherits
+   ///    whatever StrangeLens.exe itself was started with (e.g., System32 when launched via
+   ///    Start with Windows). A relative path then fails silently and Windows falls back to the
+   ///    generic app icon.</summary>
+   internal static readonly string AppIconPath = Path.Combine(AppContext.BaseDirectory, "Icons", "AppIcon.ico");
+
    private Window? window;
 
    public App()
