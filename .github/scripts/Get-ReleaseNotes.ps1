@@ -4,7 +4,7 @@
 
 .DESCRIPTION
     Finds the "## [<Version>] - YYYY-MM-DD" section in the changelog and writes its
-    body, plus a "Full Changelog" compare link, to OutputPath. Fails (exit code 1)
+    body, plus "Full Changelog" and "Code signing policy" links, to OutputPath. Fails (exit code 1)
     when the section is missing, has no release date, is empty, or contains an
     @mention, so a release can't go out without hand-written notes.
 
@@ -92,7 +92,10 @@ else {
     $changelogLink = "$RepositoryUrl/commits/v$Version"
 }
 
-$output = "$notes`n`n**Full Changelog**: $changelogLink`n"
+# SignPath Foundation requires every download page to link to the project's code signing policy.
+$policyLink = "$RepositoryUrl#code-signing-policy"
+
+$output = "$notes`n`n**Full Changelog**: $changelogLink`n`n**Code signing policy**: $policyLink`n"
 [IO.File]::WriteAllText([IO.Path]::Combine((Get-Location).Path, $OutputPath),$output, (New-Object Text.UTF8Encoding($false)))
 
 Write-Output "Release notes for $Version ($date) written to $OutputPath."
