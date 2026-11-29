@@ -19,7 +19,7 @@ namespace StrangeLens
 
          public int GridStyle { get; init; } = (int)GridStyleOption.Dash;
 
-         public short Height { get; init; } = 160;
+         public short Height { get; init; } = 200;
 
          public bool InfoShow12Bit { get; init; } = true;
 
@@ -45,7 +45,7 @@ namespace StrangeLens
 
          public string Theme { get; init; } = "system";
 
-         public short Width { get; init; } = 150;
+         public short Width { get; init; } = 200;
       }
    }
 }

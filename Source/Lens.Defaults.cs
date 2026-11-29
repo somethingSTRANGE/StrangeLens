@@ -29,7 +29,7 @@ namespace StrangeLens
 
          public const short MinWidth = 100;
 
-         public const byte SizeIncrement = 20;
+         public const byte SizeIncrement = 50;
 
          static Defaults()
          {

@@ -261,7 +261,7 @@ namespace StrangeLens.Tests
       {
          this.WriteJson(
             @"{
-            ""Width"": 200, ""Height"": 220, ""Magnification"": 6,
+            ""Width"": 300, ""Height"": 250, ""Magnification"": 6,
             ""GridSize"": 8, ""GridStyle"": 1, ""GridOpacity"": 40,
             ""Scaling"": 2, ""PrecisionSpeed"": 25, ""InfoShowHex"": false
          }");
@@ -269,8 +269,8 @@ namespace StrangeLens.Tests
 
          Assert.Multiple(() =>
             {
-               Assert.That(Lens.Instance.Width, Is.EqualTo(200));
-               Assert.That(Lens.Instance.Height, Is.EqualTo(220));
+               Assert.That(Lens.Instance.Width, Is.EqualTo(300));
+               Assert.That(Lens.Instance.Height, Is.EqualTo(250));
                Assert.That(Lens.Instance.Magnification, Is.EqualTo(6));
                Assert.That(Lens.Instance.GridSize, Is.EqualTo(8));
                Assert.That(Lens.Instance.GridStyle, Is.EqualTo(GridStyleOption.Solid));
@@ -308,9 +308,9 @@ namespace StrangeLens.Tests
       [Test]
       public void Load_WidthNotOnIncrement_SnapsDown()
       {
-         this.WriteJson(@"{""Width"": 155}");
+         this.WriteJson(@"{""Width"": 190}");
          Lens.Instance.Load(this.tempPath);
-         Assert.That(Lens.Instance.Width, Is.EqualTo(140));
+         Assert.That(Lens.Instance.Width, Is.EqualTo(150));
       }
    }
 }

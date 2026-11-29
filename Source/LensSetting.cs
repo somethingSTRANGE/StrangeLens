@@ -56,7 +56,7 @@ namespace StrangeLens
 
       private GridStyleOption gridStyle = GridStyleOption.Dash;
 
-      private short height = 160;
+      private short height = 200;
 
       private bool infoShow12Bit = true;
 
@@ -82,7 +82,7 @@ namespace StrangeLens
 
       private string theme = "system";
 
-      private short width = 150;
+      private short width = 200;
 
       private Lens()
       {
