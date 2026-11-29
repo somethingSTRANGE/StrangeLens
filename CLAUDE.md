@@ -50,7 +50,6 @@ Tests live in `Tests/StrangeLens.Tests.csproj` (NUnit). Run via Rider or `dotnet
 ### Helpers
 - **ExtensionMethods.cs** — `Clamp<T>`, `Point.Deconstruct`, `RectangleF.Deconstruct`, `GridStyle.DashStyle()`.
 - **GridStyle.cs** — `GridStyleOptions` enum: None, Solid, Dash, Dot, DashDot, DashDotDot.
-- **PipeServer.cs** — named-pipe IPC stub, currently fully commented out.
 
 ## Key Design Constraints
 
