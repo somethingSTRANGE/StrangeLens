@@ -111,6 +111,19 @@ The following shortcuts are only available when the lens is open and has focus, 
 - No analytics or telemetry
 - Screen content is never stored or logged
 
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
+
+`StrangeLens.exe` and `StrangeLens.Settings.exe` are signed so that Windows and antivirus software can confirm where they came from and that they haven't been altered. Every signed release is built from the source in this repository by GitHub Actions, on GitHub-hosted runners, and each signing request is approved by hand before anything is signed.
+
+**Team roles**
+
+- Committers and reviewers: [somethingSTRANGE](https://github.com/somethingSTRANGE)
+- Approvers: [somethingSTRANGE](https://github.com/somethingSTRANGE)
+
+**Privacy:** This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it. See [Privacy](#privacy) above.
+
 ## Building
 
 Requires the [.NET 10 SDK](https://dotnet.microsoft.com/download).
