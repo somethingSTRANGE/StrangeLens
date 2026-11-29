@@ -7,8 +7,12 @@
                    Margin="{x:Bind GetLabelMargin(Indent), Mode=OneWay}"
                    Grid.Column="0"
                    VerticalAlignment="Center" />
+        <!-- The default MaxDropDownHeight fits about 14 items with no visible scroll
+             indicator, which silently hid the last entry of the 15 and 16 item lists
+             (panel size, grid size, power level). 720 fits all of them. -->
         <ComboBox x:Name="InnerComboBox"
                   Grid.Column="1"
-                  Width="176" />
+                  Width="176"
+                  MaxDropDownHeight="720" />
     </Grid>
 </UserControl>
