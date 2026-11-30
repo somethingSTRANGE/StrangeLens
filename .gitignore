@@ -45,9 +45,6 @@ _ReSharper*/
 *.env
 *.pfx
 
-# Project: icon source assets (not committed)
-/Docs/Images/
-
 # Claude Code
 /.claude/
 /publish/
