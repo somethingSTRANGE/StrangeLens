@@ -51,6 +51,8 @@ public partial class App
       }
 
       this.window.Activate();
+
+      ExtractionCleanup.RemoveStaleExtractionsInBackground();
    }
 
    /// <summary>Fluent 2 generates a whole ramp of lighter/adjusted shades from the OS accent
