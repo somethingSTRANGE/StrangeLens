@@ -13,14 +13,22 @@ A pixel-precise screen magnifier, color picker, and measurement tool for Windows
 - Distraction Free mode for a clutter-free, high-quality zoomed view
 - Global keyboard shortcuts
 - System tray integration
-- Portable — no installation required
+- Portable — no installer, no registry entries, no administrator privileges
+
+## Requirements
+
+- Windows 10 version 1809 or later, 64-bit
+- [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) (x64)
+- [Windows App Runtime](https://learn.microsoft.com/windows/apps/windows-app-sdk/downloads) 2.2 or newer (x64), used by Settings and About
+
+Both are free Microsoft components shared by other apps, so they may already be installed. If one is missing, Strange Lens or its Settings window shows a prompt that opens the download page. Install it, then start Strange Lens again. Installing the .NET runtime may ask for administrator rights; it's a one-time step.
 
 ## Installation
 
-Strange Lens is fully portable. It requires no installer, writes no registry entries, and needs no administrator privileges to run.
+Strange Lens is portable. It has no installer, writes no registry entries, and needs no administrator privileges to run.
 
 1. Download the latest release
-2. Unzip both `StrangeLens.exe` and `StrangeLens.Settings.exe` into the same folder — Settings and About are launched as a separate process that Strange Lens locates next to its own executable, so keep them together. A good choice is `%LocalAppData%\Programs\StrangeLens\`, because it keeps user-scoped apps in one place and requires no admin rights.
+2. Unzip `StrangeLens.exe`, `StrangeLens.Settings.exe`, and `StrangeLens.Settings.pri` into the same folder — Settings and About are launched as a separate process that Strange Lens locates next to its own executable, so keep them together. A good choice is `%LocalAppData%\Programs\StrangeLens\`, because it keeps user-scoped apps in one place and requires no admin rights.
 
 The optional **Start with Windows** feature writes a single registry key to launch the app at login; if you prefer to avoid that, drop a shortcut to the exe in your startup folder (`shell:startup`) instead.
 
@@ -110,19 +118,6 @@ The following shortcuts are only available when the lens is open and has focus, 
 - No network requests of any kind
 - No analytics or telemetry
 - Screen content is never stored or logged
-
-## Code signing policy
-
-Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
-
-`StrangeLens.exe` and `StrangeLens.Settings.exe` are signed so that Windows and antivirus software can confirm where they came from and that they haven't been altered. Every signed release is built from the source in this repository by GitHub Actions, on GitHub-hosted runners, and each signing request is approved by hand before anything is signed.
-
-**Team roles**
-
-- Committers and reviewers: [somethingSTRANGE](https://github.com/somethingSTRANGE)
-- Approvers: [somethingSTRANGE](https://github.com/somethingSTRANGE)
-
-**Privacy:** This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it. See [Privacy](#privacy) above.
 
 ## Building
 

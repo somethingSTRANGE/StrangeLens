@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changes
+
+- **Much smaller download:** the release zip is about 17 MB instead of 145 MB. Strange Lens now uses the .NET 10 Desktop Runtime and Windows App Runtime installed on your PC instead of carrying its own copies, and no longer includes unused Windows App SDK components.
+- **New requirements:** the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) and the [Windows App Runtime](https://learn.microsoft.com/windows/apps/windows-app-sdk/downloads) 2.2 or newer. If either is missing, a prompt offers to open its download page. See Requirements in the README.
+- **Three files to keep together:** `StrangeLens.exe`, `StrangeLens.Settings.exe`, and the new `StrangeLens.Settings.pri`.
+- **Settings and About open faster the first time** (about 1.3 s instead of 2.6 s) and unpack 38 MB to the temp folder instead of 241 MB.
+
+### Fixes
+
+- **Old temporary files are cleaned up.** Each earlier version left about 241 MB in `%TEMP%\.net\StrangeLens.Settings` that was never removed. Settings now deletes files left by other versions when it opens.
+- **No more empty `Logs` folder** next to `StrangeLens.exe`.
+
 ## [1.4.0] - 2026-11-29
 
 ### What's new
