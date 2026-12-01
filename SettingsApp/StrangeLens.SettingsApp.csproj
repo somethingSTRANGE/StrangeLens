@@ -11,7 +11,11 @@
     <Nullable>enable</Nullable>
     <UseWinUI>true</UseWinUI>
     <WindowsPackageType>None</WindowsPackageType>
-    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <!-- Framework-dependent: uses the .NET Desktop Runtime and the Windows App Runtime
+         installed on the machine instead of carrying private copies. If the Windows App
+         Runtime is missing, the startup bootstrapper offers to download it. -->
+    <SelfContained>false</SelfContained>
+    <WindowsAppSDKSelfContained>false</WindowsAppSDKSelfContained>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Icons\AppIcon.ico</ApplicationIcon>
     <!-- The XAML compiler's native VC++ metadata reader isn't needed (UseVCMetaManaged
@@ -31,8 +35,13 @@
     <Manifest Include="$(ApplicationManifest)" />
   </ItemGroup>
 
+  <!-- Only the Windows App SDK components this app uses. The Microsoft.WindowsAppSDK
+       metapackage also pulls in AI, ML, Widgets and DWrite, which add ~40 MB of unused
+       binaries (onnxruntime, DirectML). Runtime pins the minimum Windows App Runtime
+       version the bootstrapper requires. -->
   <ItemGroup>
-    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.2.0" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" Version="2.2.1" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.Runtime" Version="2.2.0" />
   </ItemGroup>
 
   <ItemGroup>
@@ -56,5 +65,18 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
+
+  <!-- In a single-file publish, keep the app's resource index (StrangeLens.Settings.pri)
+       next to the exe instead of inside the bundle. With the installed (framework-dependent)
+       Windows App Runtime, WinUI looks for it beside the exe and crashes at startup
+       (0xC000027B) when it only exists in the bundle's extraction folder. Runs just before
+       the SDK picks the files to bundle, after the Windows App SDK has added the .pri. -->
+  <Target Name="KeepPriBesideExe" BeforeTargets="_ComputeFilesToBundle">
+    <ItemGroup>
+      <ResolvedFileToPublish Condition="'%(ResolvedFileToPublish.Extension)' == '.pri'">
+        <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      </ResolvedFileToPublish>
+    </ItemGroup>
+  </Target>
 
 </Project>

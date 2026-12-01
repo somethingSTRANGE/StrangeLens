@@ -8,6 +8,10 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
     <UseWindowsForms>true</UseWindowsForms>
+    <!-- Framework-dependent: uses the installed .NET Desktop Runtime. Set explicitly because
+         SettingsApp references this exe, and a framework-dependent exe can't reference a
+         self-contained one (NETSDK1151). -->
+    <SelfContained>false</SelfContained>
     <RootNamespace>StrangeLens</RootNamespace>
     <AssemblyName>StrangeLens</AssemblyName>
     <LangVersion>12</LangVersion>
