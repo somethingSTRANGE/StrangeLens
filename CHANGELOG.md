@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-11-30
+
 ### Changes
 
 - **Much smaller download:** the release zip is about 17 MB instead of 145 MB. Strange Lens now uses the .NET 10 Desktop Runtime and Windows App Runtime installed on your PC instead of carrying its own copies, and no longer includes unused Windows App SDK components.
@@ -17,6 +19,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - **Old temporary files are cleaned up.** Each earlier version left about 241 MB in `%TEMP%\.net\StrangeLens.Settings` that was never removed. Settings now deletes files left by other versions when it opens.
 - **No more empty `Logs` folder** next to `StrangeLens.exe`.
+- **Settings and About open without a security prompt.** Opening them from a freshly downloaded copy showed an "Open File - Security Warning" (Unknown Publisher) every time. Windows still asks once when you first run `StrangeLens.exe` itself.
 
 ## [1.4.0] - 2026-11-29
 
@@ -86,7 +89,8 @@ First release.
 - Precision mouse mode for slower, finer cursor movement.
 - Global keyboard shortcuts and system tray integration.
 
-[Unreleased]: https://github.com/somethingSTRANGE/StrangeLens/compare/v1.4.0...HEAD
+[Unreleased]: https://github.com/somethingSTRANGE/StrangeLens/compare/v1.5.0...HEAD
+[1.5.0]: https://github.com/somethingSTRANGE/StrangeLens/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/somethingSTRANGE/StrangeLens/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/somethingSTRANGE/StrangeLens/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/somethingSTRANGE/StrangeLens/compare/v1.1.1...v1.2.0
