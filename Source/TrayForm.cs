@@ -331,9 +331,13 @@ namespace StrangeLens
 
          try
          {
+            // Started directly, not through the shell: ShellExecute runs Windows' check for
+            // downloaded files, which shows an "Open File - Security Warning" (Unknown
+            // Publisher) prompt every time Settings opens from a freshly unzipped copy. The
+            // user already chose to run Strange Lens itself, so the extra prompt adds nothing.
             var startInfo = new ProcessStartInfo(this.settingsExePath)
                {
-                  UseShellExecute = true,
+                  UseShellExecute = false,
                };
             if (arguments != null)
             {
