@@ -19,12 +19,17 @@ namespace StrangeLens
       [STAThread]
       private static void Main()
       {
+#if DEBUG
+         // Debug builds only: Debug.WriteLine calls are compiled out of Release builds, so a
+         // log folder beside a released exe would always be empty (and creating it fails in
+         // read-only locations such as Program Files).
          var logsDir = Path.Combine(Application.StartupPath, "Logs");
          Directory.CreateDirectory(logsDir);
          Trace.Listeners.Add(new TextWriterTraceListener(Path.Combine(logsDir, "lens-debug.log")));
          Debug.AutoFlush = true;
          Debug.WriteLine("-----");
          Debug.WriteLine($"Lens started: {DateTime.Now:yyyy-MM-dd HH:mm:ss}\n");
+#endif
 
          Application.ThreadException += (_, e) => AppLog.Error("ThreadException: " + e.Exception);
          AppDomain.CurrentDomain.UnhandledException +=
